@@ -55,6 +55,8 @@ const cartTotalCount = computed(() => {
   padding: 4px 0;
   background-color: #fff;
   border: none;
+  display: flex;
+  width: 100%;
 }
 
 :deep(.van-tabbar-item) {
@@ -63,19 +65,26 @@ const cartTotalCount = computed(() => {
   align-items: center;
   justify-content: center;
   padding: 0;
-  flex: 1;
+  width: 25%;
+  max-width: 25%;
+  flex: none;
   position: relative;
+  box-sizing: border-box;
 }
 
 :deep(.van-tabbar-item__icon) {
   font-size: 22px;
   margin-bottom: 2px;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tabbar-text {
   font-size: 11px;
   line-height: 1.2;
+  text-align: center;
 }
 
 :deep(.van-tabbar-item--active) {
@@ -88,7 +97,7 @@ const cartTotalCount = computed(() => {
 :deep(.van-badge) {
   position: absolute;
   top: -4px;
-  right: -8px;
+  right: calc(50% - 16px);
   transform: scale(0.8);
 }
 </style>

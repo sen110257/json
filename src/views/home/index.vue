@@ -15,7 +15,13 @@
     </div>
 
     <div class="page-content" style="padding-top: 50px;">
-      <van-swipe class="banner-swipe" :autoplay="3000" indicator-color="white">
+      <van-swipe 
+        class="banner-swipe" 
+        :autoplay="3000" 
+        indicator-color="white"
+        :show-indicators="true"
+        :loop="true"
+      >
         <van-swipe-item v-for="banner in banners" :key="banner.id">
           <img :src="banner.image" class="banner-image" @click="goTo(banner.link)" />
         </van-swipe-item>
@@ -286,6 +292,7 @@ onMounted(() => {
   background-color: #fafafa;
   border-radius: 8px;
   margin-bottom: 12px;
+  min-width: 0;
 }
 
 .featured-image {
@@ -302,12 +309,19 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
 }
 
 .featured-name {
   font-size: 14px;
   color: #333;
-  line-height: 1.4;
+  line-height: 1.5;
+  height: 42px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
 }
 
 .featured-price-wrap {
@@ -343,6 +357,7 @@ onMounted(() => {
   background-color: #fafafa;
   border-radius: 8px;
   overflow: hidden;
+  min-width: 0;
 }
 
 .grid-product-image {
@@ -353,6 +368,7 @@ onMounted(() => {
 
 .grid-product-info {
   padding: 8px;
+  min-width: 0;
 }
 
 .grid-product-name {
@@ -360,6 +376,11 @@ onMounted(() => {
   color: #333;
   line-height: 1.4;
   height: 34px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
 }
 
 .grid-product-price-wrap {
@@ -390,6 +411,7 @@ onMounted(() => {
   background-color: #fafafa;
   border-radius: 8px;
   overflow: hidden;
+  min-width: 0;
 }
 
 .double-product-image {
@@ -400,6 +422,7 @@ onMounted(() => {
 
 .double-product-info {
   padding: 8px;
+  min-width: 0;
 }
 
 .double-product-name {
@@ -407,12 +430,18 @@ onMounted(() => {
   color: #333;
   line-height: 1.4;
   height: 34px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
 }
 
 .double-product-price-wrap {
   margin-top: 4px;
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
 }
 
 .double-product-price {
